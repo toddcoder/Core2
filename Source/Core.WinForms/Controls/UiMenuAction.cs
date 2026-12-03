@@ -226,6 +226,7 @@ public class UiMenuAction : UiAction
          if (menuOpen)
          {
             menu.Value.Close();
+            menuOpen = false;
          }
          else if (type is UiActionType.Alternate or UiActionType.ReadOnlyAlternate)
          {
@@ -242,7 +243,6 @@ public class UiMenuAction : UiAction
 
             menuOpen = true;
             menu.Value.Show(this, location);
-            //Focus();
             menu.Value.Focus();
          }
          else
@@ -255,7 +255,6 @@ public class UiMenuAction : UiAction
             Host.Focus();
             menu.Value.Show(Host, location);
             menu.Value.Focus();
-            //Focus();
          }
       }
    }
@@ -269,6 +268,7 @@ public class UiMenuAction : UiAction
          {
             menu.Value.Close(ToolStripDropDownCloseReason.AppFocusChange);
             MenuClosed.Invoke();
+            menuOpen = false;
          }
       });
    }
@@ -276,6 +276,7 @@ public class UiMenuAction : UiAction
    public void ResetMenu()
    {
       menu = new Lazy<UiMenu>(menuFactory);
+      menuOpen = false;
       items.Clear();
       _textItems = nil;
       _hash = nil;
