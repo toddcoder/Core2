@@ -218,6 +218,12 @@ public class UiMenuAction : UiAction
       return item;
    }
 
+   public void MenuClose()
+   {
+      menu.Value.Close();
+      menuOpen = false;
+   }
+
    protected override void OnClick(EventArgs e)
    {
       base.OnClick(e);
