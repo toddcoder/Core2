@@ -2068,6 +2068,11 @@ public static class StringExtensions
       }
    }
 
+   public static Maybe<int> Find(this string source, char character, int startIndex = 0, bool ignoreCase = false)
+   {
+      return source.Find(character.ToString(), startIndex, ignoreCase);
+   }
+
    public static Maybe<int> FindBackward(this string source, string substring, int startIndex = -1, bool ignoreCase = false)
    {
       if (source.IsNotEmpty() && substring.IsNotEmpty())
@@ -2086,6 +2091,11 @@ public static class StringExtensions
       {
          return nil;
       }
+   }
+
+   public static Maybe<int> FindBackward(this string source, char character, int startIndex = -1, bool ignoreCase = false)
+   {
+      return source.FindBackward(character.ToString(), startIndex, ignoreCase);
    }
 
    public static Maybe<Slice> FindByRegex(this string source, Pattern pattern)
@@ -2118,6 +2128,11 @@ public static class StringExtensions
 
          _index = source.Find(substring, _index + substring.Length, ignoreCase);
       }
+   }
+
+   public static IEnumerable<int> FindAll(this string source, char character, bool ignoreCase = false)
+   {
+      return source.FindAll(character.ToString(), ignoreCase);
    }
 
    public static IEnumerable<Slice> FindAllByRegex(this string source, Pattern pattern)
